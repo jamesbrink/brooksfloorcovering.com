@@ -211,7 +211,7 @@ def total_row2(label, amount):
 labor_total = 2500.00
 
 labor_items = [
-    ([Paragraph("Install owner supplied Schluter Kerdi waterproofing membrane in shower — customer supplied Curdy all-set thinset", desc_s)],
+    ([Paragraph("Install owner supplied Schluter Kerdi waterproofing membrane in shower", desc_s)],
      ""),
     ([Paragraph("Install owner supplied terrazzo look porcelain 8x8 tile — shower surround from tub to ceiling, in straight lay pattern", desc_s)],
      ""),
