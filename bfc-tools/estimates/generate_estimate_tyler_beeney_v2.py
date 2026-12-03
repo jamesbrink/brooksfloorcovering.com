@@ -115,7 +115,7 @@ story.append(addr_table)
 # Scope of work row
 scope_table = Table([
     [Paragraph("Scope of Work", lbl_top)],
-    [Paragraph("Guest Bathroom — Shower, Tub Surround, Wainscot", val_top)],
+    [Paragraph("Guest Bathroom — Shower/Tub Surround", val_top)],
 ], colWidths=[W])
 scope_table.setStyle(TableStyle([
     ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
