@@ -153,7 +153,7 @@ amt_grn  = ParagraphStyle("AG",  parent=styles["Normal"], fontSize=10,
 amt_red  = ParagraphStyle("AR",  parent=styles["Normal"], fontSize=10,
     fontName="Helvetica-Bold", textColor=RED, alignment=TA_RIGHT, leading=14)
 
-COL_W = [3.6*inch, 1.5*inch, 1.5*inch, 1.6*inch]  # Desc | Qty | Unit Price | Amount
+COL_W = [2.8*inch, 1.6*inch, 1.4*inch, 1.4*inch]  # Desc | Qty | Unit Price | Amount
 
 def section_header(text):
     t = Table([[Paragraph(text, ParagraphStyle("SH", parent=styles["Normal"],
@@ -215,7 +215,7 @@ def summary_row(label, amount, style=None, bg=None):
     lbl_style = ParagraphStyle("SRL", parent=styles["Normal"], fontSize=10,
         fontName="Helvetica-Bold", textColor=DARK_BLUE, alignment=TA_RIGHT)
     t = Table([[Paragraph(label, lbl_style), Paragraph(amount, style)]],
-              colWidths=[5.6*inch, 1.6*inch])
+              colWidths=[5.8*inch, 1.4*inch])
     t.setStyle(TableStyle([
         ("BACKGROUND",    (0,0),(-1,-1), bg),
         ("TOPPADDING",    (0,0),(-1,-1), 6),
@@ -262,7 +262,7 @@ bal_amt = ParagraphStyle("BDA", parent=styles["Normal"], fontSize=12,
 bal_table = Table([[
     Paragraph("BALANCE DUE", bal_lbl),
     Paragraph(f"${balance_due:,.2f}", bal_amt),
-]], colWidths=[5.6*inch, 1.6*inch])
+]], colWidths=[5.8*inch, 1.4*inch])
 bal_table.setStyle(TableStyle([
     ("BACKGROUND",    (0,0),(-1,-1), DARK_BLUE),
     ("TOPPADDING",    (0,0),(-1,-1), 10),
@@ -288,6 +288,22 @@ notes_table.setStyle(TableStyle([
     ("BOX",           (0,0),(-1,-1), 0.5, MID_GRAY),
 ]))
 story.append(notes_table)
+story.append(Spacer(1, 6))
+
+# ── TERMS ─────────────────────────────────────────────────────
+terms_style = ParagraphStyle("TS", parent=styles["Normal"], fontSize=8,
+    fontName="Helvetica-Oblique", textColor=colors.HexColor("#555555"),
+    alignment=TA_CENTER, leading=12)
+terms_table = Table([[Paragraph(
+    "Terms: Deposit Required  |  Balance Due  |  Pricing valid for 30 days from date of invoice.",
+    terms_style)]], colWidths=[W])
+terms_table.setStyle(TableStyle([
+    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
+    ("TOPPADDING",    (0,0),(-1,-1), 6),
+    ("BOTTOMPADDING", (0,0),(-1,-1), 6),
+    ("BOX",           (0,0),(-1,-1), 0.5, MID_GRAY),
+]))
+story.append(terms_table)
 story.append(Spacer(1, 14))
 
 # ── FOOTER ────────────────────────────────────────────────────
