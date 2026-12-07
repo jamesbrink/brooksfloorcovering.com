@@ -295,7 +295,7 @@ terms_style = ParagraphStyle("TS", parent=styles["Normal"], fontSize=8,
     fontName="Helvetica-Oblique", textColor=colors.HexColor("#555555"),
     alignment=TA_CENTER, leading=12)
 terms_table = Table([[Paragraph(
-    "Terms: Deposit Required  |  Balance Due  |  Pricing valid for 30 days from date of invoice.",
+    "Terms: Balance Due",
     terms_style)]], colWidths=[W])
 terms_table.setStyle(TableStyle([
     ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
