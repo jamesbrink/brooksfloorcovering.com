@@ -155,8 +155,8 @@ def line_items_table2(items):
         rows.append([desc_paras, Paragraph(amt_str, amt_s)])
     t = Table(rows, colWidths=COL_W2)
     t.setStyle(TableStyle([
-        ("TOPPADDING",    (0,0),(-1,-1), 8),
-        ("BOTTOMPADDING", (0,0),(-1,-1), 8),
+        ("TOPPADDING",    (0,0),(-1,-1), 5),
+        ("BOTTOMPADDING", (0,0),(-1,-1), 5),
         ("LEFTPADDING",   (0,0),(-1,-1), 12),
         ("RIGHTPADDING",  (-1,0),(-1,-1), 12),
         ("VALIGN",        (0,0),(-1,-1), "TOP"),
@@ -274,7 +274,7 @@ terms_table.setStyle(TableStyle([
     ("BOX",           (0,0),(-1,-1), 0.5, MID_GRAY),
 ]))
 story.append(terms_table)
-story.append(Spacer(1, 14))
+story.append(Spacer(1, 6))
 
 # ── FOOTER ────────────────────────────────────────────────────
 story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))
