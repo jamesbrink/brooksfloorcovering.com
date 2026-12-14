@@ -286,16 +286,3 @@ story.append(Paragraph(
 
 doc.build(story)
 print(f"Done → {OUTPUT}")
-
-# ── APPEND T&C ────────────────────────────────────────────────
-from pypdf import PdfReader, PdfWriter
-
-TC_PATH = "/mnt/user-data/outputs/BFC_Terms_and_Conditions_Updated.pdf"
-writer = PdfWriter()
-for page in PdfReader(OUTPUT).pages:
-    writer.add_page(page)
-for page in PdfReader(TC_PATH).pages:
-    writer.add_page(page)
-with open(OUTPUT, "wb") as f:
-    writer.write(f)
-print("T&C appended.")
