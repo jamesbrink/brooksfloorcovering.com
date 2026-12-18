@@ -6,8 +6,8 @@ signature lines for BOTH the customer and Brooks Floor Covering.
 Usage in an estimate script:
     from bfc_contract_signoff import contract_signoff
     DEPOSIT_AMOUNT = 1000.00          # dollars, or None to leave a blank line
-    EST_COMPLETION = "January 16, 2027"   # text, or None to leave a blank line
-    story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_COMPLETION))
+    EST_DURATION = "3 working days"   # text, or None to leave a blank line
+    story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_DURATION))
 """
 from reportlab.lib import colors
 from reportlab.lib.units import inch
@@ -20,7 +20,7 @@ MID_GRAY = colors.HexColor("#CCCCCC")
 TEXT_DARK = colors.HexColor("#1C1C1C")
 
 
-def contract_signoff(W, deposit=None, completion=None):
+def contract_signoff(W, deposit=None, duration=None):
     styles = getSampleStyleSheet()
     lbl = ParagraphStyle("CSL", parent=styles["Normal"], fontSize=7,
         fontName="Helvetica-Bold", textColor=colors.HexColor("#888888"), leading=9)
@@ -30,12 +30,12 @@ def contract_signoff(W, deposit=None, completion=None):
         fontName="Helvetica-Bold", textColor=DARK_BLUE)
 
     dep_txt = f"${deposit:,.2f}" if deposit else "$______________"
-    comp_txt = completion if completion else "______________________"
+    comp_txt = duration if duration else "______________________"
 
     flow = []
 
     info = Table([
-        [Paragraph("Deposit Due at Signing", lbl), Paragraph("Estimated Completion Date", lbl)],
+        [Paragraph("Deposit Due at Signing", lbl), Paragraph("Estimated Job Duration", lbl)],
         [Paragraph(dep_txt, val), Paragraph(comp_txt, val)],
     ], colWidths=[W / 2, W / 2])
     info.setStyle(TableStyle([

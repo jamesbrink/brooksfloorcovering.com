@@ -420,8 +420,8 @@ story.append(Spacer(1, 10))
 # ── CONTRACT SIGN-OFF (deposit, completion date, both signatures) ──
 from bfc_contract_signoff import contract_signoff
 DEPOSIT_AMOUNT = None   # set per job, e.g. 1000.00  (None = blank line to fill in)
-EST_COMPLETION = None   # set per job, e.g. "January 16, 2027"  (None = blank line)
-story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_COMPLETION))
+EST_DURATION = None   # set per job, e.g. "3 working days"  (None = blank line)
+story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_DURATION))
 
 # ── FOOTER ────────────────────────────────────────────────────
 story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))
