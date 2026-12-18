@@ -47,7 +47,7 @@ def header(title, date_label="Date:"):
     return [h, Spacer(1, 4), g, Spacer(1, 6)]
 
 
-def fields(row_labels, widths, height=0.36 * inch):
+def fields(row_labels, widths, height=0.32 * inch):
     """One row of blank write-in boxes: label on top, empty space below."""
     cells = [[Paragraph(l, LBL) for l in row_labels], [""] * len(row_labels)]
     t = Table(cells, colWidths=[W * w for w in widths], rowHeights=[None, height])
@@ -69,7 +69,7 @@ def lines_table(heads, widths, n_rows, row_h=0.33 * inch):
 
 def total_rows(labels, label_w=0.55):
     rows = [[Paragraph(l, TOT), ""] for l in labels]
-    t = Table(rows, colWidths=[W * (1 - 0.25), W * 0.25], rowHeights=[0.3 * inch] * len(labels))
+    t = Table(rows, colWidths=[W * (1 - 0.25), W * 0.25], rowHeights=[0.27 * inch] * len(labels))
     t.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.75, MID_GRAY), ("INNERGRID", (0, 0), (-1, -1), 0.5, MID_GRAY),
                            ("BACKGROUND", (0, 0), (0, -1), LIGHT_GRAY), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                            ("RIGHTPADDING", (0, 0), (0, -1), 8)]))
@@ -111,14 +111,14 @@ def estimate(path):
     s += [fields(["Customer", "Phone", "Email"], [0.38, 0.27, 0.35]), gap(3),
           fields(["Contact (if different)", "Customer / Owner Mailing Address"], [0.38, 0.62]), gap(3),
           fields(["Job Name / Number", "Job Address"], [0.38, 0.62]), gap(3),
-          fields(["Scope of Work"], [1], height=0.55 * inch), gap(6),
-          lines_table(["Description", "Qty", "Price", "Amount"], [0.55, 0.12, 0.15, 0.18], 8), gap(3),
+          fields(["Scope of Work"], [1], height=0.42 * inch), gap(5),
+          lines_table(["Description", "Qty", "Price", "Amount"], [0.55, 0.12, 0.15, 0.18], 11, 0.3 * inch), gap(3),
           total_rows(["Tax", "TOTAL"]), gap(5),
           note_box("Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days"),
           gap(5),
           fields(["Deposit Due at Signing", "Estimated Start Date", "Estimated Job Duration"], [1 / 3, 1 / 3, 1 / 3], 0.3 * inch),
           fields(["Progress Payments / Stages (if any)"], [1], 0.3 * inch), gap(5),
-          signatures(), gap(6), HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CCCCCC")), gap(4), FOOT]
+          signatures(row_h=0.36 * inch), gap(4), HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CCCCCC")), gap(4), FOOT]
     build(path, s)
     from pypdf import PdfReader, PdfWriter
     w = PdfWriter()
@@ -134,7 +134,7 @@ def invoice(path):
           fields(["Customer / Owner Mailing Address", "Invoice #"], [0.7, 0.3]), gap(3),
           fields(["Job Name / Number", "Job Address"], [0.38, 0.62]), gap(3),
           fields(["Scope of Work"], [1], height=0.5 * inch), gap(6),
-          lines_table(["Description", "Qty", "Price", "Amount"], [0.55, 0.12, 0.15, 0.18], 10), gap(3),
+          lines_table(["Description", "Qty", "Price", "Amount"], [0.55, 0.12, 0.15, 0.18], 13, 0.3 * inch), gap(3),
           total_rows(["Subtotal", "Tax", "TOTAL", "Deposit / Payments Received  ( - )", "BALANCE DUE"]), gap(6),
           note_box("Terms: Balance Due"), gap(8), HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CCCCCC")),
           gap(4), FOOT]
