@@ -13,7 +13,7 @@ Usage in an estimate script:
 """
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 
 DARK_BLUE = colors.HexColor("#1A3A5C")
@@ -81,4 +81,4 @@ def contract_signoff(W, deposit=None, duration=None, start_date=None, progress=N
         ("VALIGN",        (0,0),(-1,-1), "MIDDLE"),
     ]))
     flow += [sig, Spacer(1, 6)]
-    return flow
+    return [KeepTogether(flow)]

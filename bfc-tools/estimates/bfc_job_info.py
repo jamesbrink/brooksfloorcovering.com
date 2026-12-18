@@ -73,24 +73,24 @@ def job_info_block(W, customer, phone, email, job_address,
         [Paragraph(customer, bold), Paragraph(phone, val), Paragraph(email, val)],
     ], line_below=1.5, line_color=DARK_BLUE, first=True))
 
-    # Contact person (only when different from the customer)
-    if contact:
-        flow.append(_row(1, [W], [
-            [Paragraph("Contact", lbl)],
-            [Paragraph(contact, val)],
-        ]))
-
-    # Customer / owner mailing address (A.R.S. 32-1158(A)(2))
+    # Customer / owner mailing address (A.R.S. 32-1158(A)(2)), beside the contact
+    # person when there is one
     if customer_address == SAME_AS_JOB:
         addr_txt = "Same as job address"
     elif customer_address:
         addr_txt = customer_address
     else:
         addr_txt = BLANK_LINE
-    flow.append(_row(1, [W], [
-        [Paragraph("Customer / Owner Mailing Address", lbl)],
-        [Paragraph(addr_txt, val)],
-    ]))
+    if contact:
+        flow.append(_row(2, [W * 0.4, W * 0.6], [
+            [Paragraph("Contact", lbl), Paragraph("Customer / Owner Mailing Address", lbl)],
+            [Paragraph(contact, val), Paragraph(addr_txt, val)],
+        ]))
+    else:
+        flow.append(_row(1, [W], [
+            [Paragraph("Customer / Owner Mailing Address", lbl)],
+            [Paragraph(addr_txt, val)],
+        ]))
 
     # Job name / number (optional) and job address
     if job_name:
