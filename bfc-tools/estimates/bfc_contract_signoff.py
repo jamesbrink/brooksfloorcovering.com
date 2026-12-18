@@ -1,7 +1,7 @@
 """Shared contract sign-off block for BFC estimates (A.R.S. 32-1158(A) items).
 
 Adds per-job fill-ins (deposit due at signing, estimated completion date) and
-signature lines for BOTH the customer and the contractor.
+signature lines for BOTH the customer and Brooks Floor Covering.
 
 Usage in an estimate script:
     from bfc_contract_signoff import contract_signoff
@@ -53,8 +53,8 @@ def contract_signoff(W, deposit=None, completion=None):
 
     sig = Table([
         [Paragraph("Customer Signature:", sig_lbl), "", Paragraph("Date:", sig_lbl), ""],
-        [Paragraph("Contractor Signature:", sig_lbl), "", Paragraph("Date:", sig_lbl), ""],
-    ], colWidths=[1.6*inch, 3.4*inch, 0.6*inch, W - 5.6*inch])
+        [Paragraph("Brooks Floor Covering:", sig_lbl), "", Paragraph("Date:", sig_lbl), ""],
+    ], colWidths=[1.8*inch, 3.2*inch, 0.6*inch, W - 5.6*inch])
     sig.setStyle(TableStyle([
         ("BOX",           (0,0),(-1,-1), 0.75, DARK_BLUE),
         ("LINEBELOW",     (0,0),(-1,0),  0.5, MID_GRAY),
