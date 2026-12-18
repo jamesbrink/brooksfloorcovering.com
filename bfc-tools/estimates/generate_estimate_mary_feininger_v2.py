@@ -417,21 +417,11 @@ terms_table.setStyle(TableStyle([
 story.append(terms_table)
 story.append(Spacer(1, 10))
 
-# ── CUSTOMER SIGNATURE ────────────────────────────────────────
-sig_lbl = ParagraphStyle("SL", parent=styles["Normal"], fontSize=9,
-    fontName="Helvetica-Bold", textColor=DARK_BLUE)
-sig_table = Table([[Paragraph("Customer Signature:", sig_lbl), ""]], colWidths=[2.5*inch, W - 2.5*inch])
-sig_table.setStyle(TableStyle([
-    ("BOX",           (0,0),(-1,-1), 0.75, DARK_BLUE),
-    ("BACKGROUND",    (0,0),(-1,-1), colors.white),
-    ("TOPPADDING",    (0,0),(-1,-1), 14),
-    ("BOTTOMPADDING", (0,0),(-1,-1), 14),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("LINEAFTER",     (0,0),(0,0),   0.5, MID_GRAY),
-    ("VALIGN",        (0,0),(-1,-1), "MIDDLE"),
-]))
-story.append(sig_table)
-story.append(Spacer(1, 14))
+# ── CONTRACT SIGN-OFF (deposit, completion date, both signatures) ──
+from bfc_contract_signoff import contract_signoff
+DEPOSIT_AMOUNT = None   # set per job, e.g. 1000.00  (None = blank line to fill in)
+EST_COMPLETION = None   # set per job, e.g. "January 16, 2027"  (None = blank line)
+story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_COMPLETION))
 
 # ── FOOTER ────────────────────────────────────────────────────
 story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))
