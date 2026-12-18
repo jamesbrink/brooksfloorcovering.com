@@ -1,7 +1,7 @@
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, KeepTogether
+from reportlab.platypus import CondPageBreak, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, KeepTogether
 from reportlab.platypus import Image as RLImage
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT, TA_JUSTIFY
@@ -33,11 +33,11 @@ contact_info = (
     "P: 623-688-8422  |  Services@BrooksFloorCovering.com  |  ROC #226840"
 )
 
-heading  = ParagraphStyle("H",  parent=styles["Normal"], fontSize=10, fontName="Helvetica-Bold",   textColor=colors.white,    spaceAfter=0)
-body     = ParagraphStyle("B",  parent=styles["Normal"], fontSize=8.2, fontName="Helvetica",        textColor=TEXT_DARK,       leading=12, spaceAfter=3, alignment=TA_JUSTIFY)
-body_b   = ParagraphStyle("BB", parent=styles["Normal"], fontSize=8.2, fontName="Helvetica-Bold",   textColor=TEXT_DARK,       leading=12, spaceAfter=2)
-bullet   = ParagraphStyle("BU", parent=styles["Normal"], fontSize=8.2, fontName="Helvetica",        textColor=TEXT_DARK,       leading=12, leftIndent=14, spaceAfter=2, alignment=TA_JUSTIFY)
-sub_bull = ParagraphStyle("SB", parent=styles["Normal"], fontSize=8.2, fontName="Helvetica",        textColor=TEXT_DARK,       leading=12, leftIndent=28, spaceAfter=2, alignment=TA_JUSTIFY)
+heading  = ParagraphStyle("H",  parent=styles["Normal"], fontSize=12.2, fontName="Helvetica-Bold",   textColor=colors.white,    spaceAfter=0.0)
+body     = ParagraphStyle("B",  parent=styles["Normal"], fontSize=10.0, fontName="Helvetica",        textColor=TEXT_DARK,       leading=14.6, spaceAfter=3.7, alignment=TA_JUSTIFY)
+body_b   = ParagraphStyle("BB", parent=styles["Normal"], fontSize=10.0, fontName="Helvetica-Bold",   textColor=TEXT_DARK,       leading=14.6, spaceAfter=2.4)
+bullet   = ParagraphStyle("BU", parent=styles["Normal"], fontSize=10.0, fontName="Helvetica",        textColor=TEXT_DARK,       leading=14.6, leftIndent=17.1, spaceAfter=2.4, alignment=TA_JUSTIFY)
+sub_bull = ParagraphStyle("SB", parent=styles["Normal"], fontSize=10.0, fontName="Helvetica",        textColor=TEXT_DARK,       leading=14.6, leftIndent=34.1, spaceAfter=2.4, alignment=TA_JUSTIFY)
 notice_bold = ParagraphStyle("NB", parent=styles["Normal"], fontSize=10, fontName="Helvetica-Bold", textColor=TEXT_DARK, leading=13, spaceAfter=3)
 new_tag  = ParagraphStyle("NT", parent=styles["Normal"], fontSize=7,   fontName="Helvetica-Bold",   textColor=ACCENT_GOLD,     leading=10)
 
@@ -69,9 +69,12 @@ title_table.setStyle(TableStyle([
 story.append(title_table)
 story.append(Spacer(1, 7))
 
+def KT(items):
+    return [CondPageBreak(1.3*inch)] + list(items)
+
 def section(title, is_new=False):
     t = Table([[
-        Paragraph(title, ParagraphStyle("SH", parent=styles["Normal"], fontSize=9, fontName="Helvetica-Bold", textColor=colors.white)),
+        Paragraph(title, ParagraphStyle("SH", parent=styles["Normal"], fontSize=11.0, fontName="Helvetica-Bold", textColor=colors.white)),
     ]], colWidths=[7.2*inch])
     t.setStyle(TableStyle([
         ("BACKGROUND",    (0,0),(-1,-1), MID_BLUE),
@@ -97,7 +100,7 @@ def light_box(*paragraphs):
     return t
 
 # ── ACCEPTANCE ───────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("ACCEPTANCE OF TERMS"),
     light_box(
         Paragraph("Acceptance of a proposal, signing of an estimate, or payment of a deposit constitutes full and unconditional acceptance of these Standard Terms and Conditions of Service. These terms are binding on both parties and supersede any prior verbal agreements.", body),
@@ -106,7 +109,7 @@ story.append(KeepTogether([
 ]))
 
 # ── ASSUMPTIONS ──────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("ASSUMPTIONS"),
     light_box(
         Paragraph("Assumes location is closed with work being performed during normal business hours. Slab must be accepted by Brooks Floor Covering prior to start of work; all patching, filling, saw-cutting, core drilling, and other procedures that affect the concrete must have been completed before commencement. Sloping to drains, ramps, or other elevation changes — if sloping is required, it will be done in the concrete. Customer to provide 110 power, adequate lighting, uninhibited access, dumpsters, and achievable climate control for acclimation if required by the product manufacturer. Grinding takes place prior to installation of door frames, doors, trim, cabinets, storefront/office glass and track, base, servers, equipment, fixtures, sinks, counters, toilets, flooring, and wall tile. Floor to be scraped free of drywall mud, paint, adhesives, and mortars; cleared of debris, trades, tools, and materials; and broom swept before commencement. Doors to be removed prior to arrival and commencement of work.", body),
@@ -116,7 +119,7 @@ story.append(KeepTogether([
 ]))
 
 # ── EXCLUSIONS ───────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("EXCLUSIONS (UNLESS NOTED OTHERWISE IN PROPOSAL)"),
     light_box(
         Paragraph("This proposal specifically does not include:", body_b),
@@ -131,7 +134,7 @@ story.append(KeepTogether([
 ]))
 
 # ── CONTROL JOINTS ───────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("CONTROL JOINTS"),
     light_box(
         Paragraph("When joint filler is not excluded or priced separately, Brooks Floor Covering will fill ¼ inch or smaller saw-cut control joints that are in good repair with squared-off shoulders. Repairing control joints prior to filling is extra work beyond the base bid. Movement in joints resulting in failure of filling compound, cracking, or pulling away is not warranted.", body),
@@ -140,7 +143,7 @@ story.append(KeepTogether([
 ]))
 
 # ── INCIDENTAL DISTURBANCE NOTICE ────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("INCIDENTAL DISTURBANCE NOTICE"),
     light_box(
         Paragraph("Flooring installation, demolition, concrete grinding, polishing, epoxy application, and other services performed by Brooks Floor Covering may require working in close proximity to existing walls, base, trim, moldings, transition strips, cabinets, and painted surfaces. Brooks Floor Covering takes reasonable care to minimize disturbance to adjacent surfaces; however, minor incidental damage — including but not limited to paint scuffing, drywall nicks, cracked or broken base or trim during removal and replacement, and cabinet finish disturbance — is a normal and foreseeable result of flooring work.", body),
@@ -150,7 +153,7 @@ story.append(KeepTogether([
 ]))
 
 # ── HIDDEN CONDITIONS ─────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("HIDDEN & UNFORESEEN CONDITIONS"),
     light_box(
         Paragraph("Proposals are based on conditions visible and accessible at the time of bidding. Hidden or unforeseen conditions discovered during the course of work — including but not limited to asbestos-containing materials, plumbing, floor leveling requirements, anti-fracture membrane needs, floor or wall framing, or additional flooring layers, coatings, or adhesive discovered upon demolition — may require additional work and cost beyond the base bid. Brooks Floor Covering will notify the customer upon discovery, and any required additional work will be subject to a written change order.", body),
@@ -159,7 +162,7 @@ story.append(KeepTogether([
 ]))
 
 # ── ACCLIMATION ──────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("ACCLIMATION"),
     light_box(
         Paragraph("Acclimation is recommended for certain flooring products prior to installation. Customer is responsible for ensuring proper acclimation conditions are met per the manufacturer's specifications. Brooks Floor Covering is not responsible for failures related to improper acclimation where acclimation was the customer's responsibility or was not feasible at the time of installation. Acclimation-related failures are excluded from the Workmanship Warranty.", body),
@@ -168,7 +171,7 @@ story.append(KeepTogether([
 ]))
 
 # ── MATERIAL VARIATION ────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("MATERIAL VARIATION"),
     light_box(
         Paragraph("Natural and manufactured flooring materials — including but not limited to hardwood, tile, stone, carpet, and luxury vinyl — may exhibit variation in color, shade, texture, and pattern between dye lots, batches, or individual pieces. Brooks Floor Covering is not responsible for variation inherent to the material itself. Material variation should be identified and considered prior to ordering, as color, shade, and dye lot acceptance cannot be determined once materials have been procured, paid for, and delivered to the job site.", body),
@@ -177,7 +180,7 @@ story.append(KeepTogether([
 ]))
 
 # ── MATERIAL PRICE ESCALATION ─────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("MATERIAL PRICE ESCALATION", is_new=True),
     light_box(
         Paragraph("Prices quoted in any proposal are valid for thirty (30) days from the date of the estimate. If a deposit is not received and materials are not ordered within that period, pricing is subject to change based on current supplier pricing at the time of ordering. Brooks Floor Covering is not responsible for price increases due to market conditions, supply chain disruptions, or supplier changes beyond our control.", body),
@@ -186,7 +189,7 @@ story.append(KeepTogether([
 ]))
 
 # ── MATERIALS SUPPLIED BY OTHERS ─────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("FINISH MATERIAL & SUNDRIES SUPPLIED BY OTHERS"),
     light_box(
         Paragraph("Brooks Floor Covering assumes no responsibility for material not supplied by Brooks Floor Covering. The selection, supply, performance, suitability, or future condition of any material — whether newly supplied or pre-existing — is the sole responsibility of the customer and the material supplier. Material failure and/or associated costs shall remain the sole responsibility of the customer and the material supplier.", body),
@@ -195,7 +198,7 @@ story.append(KeepTogether([
 ]))
 
 # ── WORKMANSHIP WARRANTY ─────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("WORKMANSHIP WARRANTY"),
     light_box(
         Paragraph("Brooks Floor Covering warrants installation workmanship. This warranty excludes:", body),
@@ -211,7 +214,7 @@ story.append(KeepTogether([
 ]))
 
 # ── RIGHT TO CURE ─────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("RIGHT TO CURE", is_new=True),
     light_box(
         Paragraph("Customer agrees to give Brooks Floor Covering prompt written notice of any alleged defect or workmanship concern after discovering it, and a reasonable opportunity to inspect and correct any valid defect before other remedies are pursued. Nothing in this section limits the Customer's right to file a complaint with the Arizona Registrar of Contractors.", body),
@@ -221,7 +224,7 @@ story.append(KeepTogether([
 ]))
 
 # ── CHANGE ORDERS ─────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("CHANGE ORDERS", is_new=True),
     light_box(
         Paragraph("Any changes, additions, or modifications to the scope of work described in the original proposal must be agreed upon in writing and signed by both parties prior to commencement of the changed work. Verbal authorizations will not be honored. Additional work performed pursuant to a written change order will be billed at Brooks Floor Covering's then-current rates.", body),
@@ -230,7 +233,7 @@ story.append(KeepTogether([
 ]))
 
 # ── PAYMENT TERMS ────────────────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("PAYMENT TERMS"),
     light_box(
         Paragraph("Final balance is due upon completion of work unless alternate payment terms are expressly stated in writing in the proposal. Brooks Floor Covering reserves the right to suspend or discontinue work on any project where payment is not received as agreed.", body),
@@ -239,7 +242,7 @@ story.append(KeepTogether([
 ]))
 
 # ── DEPOSIT, ORDERING & CANCELLATION ─────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("DEPOSIT, ORDERING & CANCELLATION POLICY"),
     light_box(
         Paragraph("A deposit is required to secure project scheduling and authorize procurement of materials. Upon receipt of the deposit, Brooks Floor Covering may reserve installation dates, allocate labor, procure materials, conduct planning, and begin administrative processing of the project.", body),
@@ -255,7 +258,7 @@ story.append(KeepTogether([
 ]))
 
 # ── LIMITATION OF LIABILITY ───────────────────────────────────────────────────
-story.append(KeepTogether([
+story.extend(KT([
     section("LIMITATION OF LIABILITY", is_new=True),
     light_box(
         Paragraph("To the fullest extent permitted by law, Brooks Floor Covering's total liability to the customer for any and all claims arising out of or related to services performed under this agreement shall not exceed the total amount paid by the customer under the applicable proposal. In no event shall Brooks Floor Covering be liable for any consequential, incidental, indirect, special, or punitive damages, including but not limited to loss of business, loss of revenue, or loss of use, even if advised of the possibility of such damages.", body),
@@ -273,16 +276,16 @@ story.append(KeepTogether([
     Spacer(1, 20),
     # ── SIGNATURE BLOCK ──────────────────────────────────────────────────────
     Paragraph("CUSTOMER ACKNOWLEDGMENT", ParagraphStyle("SigH", parent=styles["Normal"],
-        fontSize=8, fontName="Helvetica-Bold", textColor=colors.HexColor("#555555"), spaceAfter=4)),
+        fontSize=9.8, fontName="Helvetica-Bold", textColor=colors.HexColor("#555555"), spaceAfter=4.9)),
     Paragraph(
         "By signing below, Customer acknowledges having read, understood, and agreed to all Standard Terms and Conditions of Service set forth in this document.",
-        ParagraphStyle("SigB", parent=styles["Normal"], fontSize=7.5, fontName="Helvetica",
-            textColor=colors.HexColor("#555555"), leading=11, spaceAfter=18)),
+        ParagraphStyle("SigB", parent=styles["Normal"], fontSize=9.1, fontName="Helvetica",
+            textColor=colors.HexColor("#555555"), leading=13.4, spaceAfter=22.0)),
     Table([
         [
-            Paragraph("Customer Signature", ParagraphStyle("SL", parent=styles["Normal"], fontSize=7.5, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
-            Paragraph("Print Name", ParagraphStyle("SL", parent=styles["Normal"], fontSize=7.5, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
-            Paragraph("Date", ParagraphStyle("SL", parent=styles["Normal"], fontSize=7.5, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
+            Paragraph("Customer Signature", ParagraphStyle("SL", parent=styles["Normal"], fontSize=9.1, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
+            Paragraph("Print Name", ParagraphStyle("SL", parent=styles["Normal"], fontSize=9.1, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
+            Paragraph("Date", ParagraphStyle("SL", parent=styles["Normal"], fontSize=9.1, fontName="Helvetica", textColor=colors.HexColor("#888888"))),
         ],
         [Paragraph(" ", body), Paragraph(" ", body), Paragraph(" ", body)],
     ], colWidths=[3.2*inch, 2.4*inch, 1.6*inch],
@@ -299,7 +302,7 @@ story.append(KeepTogether([
     Spacer(1, 5),
     Paragraph(
         "Brooks Floor Covering  |  brooksfloorcovering.com  |  ROC #226840  |  For questions contact Services@BrooksFloorCovering.com",
-        ParagraphStyle("Ft", parent=styles["Normal"], fontSize=7.5, fontName="Helvetica",
+        ParagraphStyle("Ft", parent=styles["Normal"], fontSize=9.1, fontName="Helvetica",
             textColor=colors.HexColor("#999999"), alignment=TA_CENTER)
     ),
 ]))
