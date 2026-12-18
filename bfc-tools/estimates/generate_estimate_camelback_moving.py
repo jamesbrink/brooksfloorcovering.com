@@ -74,61 +74,19 @@ val_top      = ParagraphStyle("VTOP",  parent=styles["Normal"], fontSize=9,
 val_top_bold = ParagraphStyle("VTOPB", parent=styles["Normal"], fontSize=9,
     fontName="Helvetica-Bold", textColor=DARK_BLUE, leading=13)
 
-cust_table = Table([
-    [Paragraph("Customer", lbl_top), Paragraph("Phone", lbl_top), Paragraph("Email", lbl_top)],
-    [Paragraph("Camelback Moving Inc.", val_top_bold),
-     Paragraph("602-334-9585", val_top),
-     Paragraph("Chris@camelbackmoving.com", val_top)],
-], colWidths=[2.4*inch, 1.8*inch, 3.0*inch])
-cust_table.setStyle(TableStyle([
-    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
-    ("TOPPADDING",    (0,0),(-1,0),  5),
-    ("BOTTOMPADDING", (0,0),(-1,0),  1),
-    ("TOPPADDING",    (0,1),(-1,1),  2),
-    ("BOTTOMPADDING", (0,1),(-1,1),  6),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("RIGHTPADDING",  (0,0),(-1,-1), 6),
-    ("LINEAFTER",     (0,0),(1,-1),  0.5, MID_GRAY),
-    ("LINEBELOW",     (0,1),(-1,1),  1.5, DARK_BLUE),
-    ("VALIGN",        (0,0),(-1,-1), "TOP"),
-]))
-story.append(cust_table)
-
-# Contact name row
-contact_table = Table([
-    [Paragraph("Contact", lbl_top)],
-    [Paragraph("Chris Sherman", val_top)],
-], colWidths=[W])
-contact_table.setStyle(TableStyle([
-    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
-    ("TOPPADDING",    (0,0),(-1,0),  4),
-    ("BOTTOMPADDING", (0,0),(-1,0),  1),
-    ("TOPPADDING",    (0,1),(-1,1),  2),
-    ("BOTTOMPADDING", (0,1),(-1,1),  6),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("RIGHTPADDING",  (0,0),(-1,-1), 6),
-    ("LINEBELOW",     (0,1),(-1,1),  1, MID_GRAY),
-    ("VALIGN",        (0,0),(-1,-1), "TOP"),
-]))
-story.append(contact_table)
-
-# Job address row
-addr_table = Table([
-    [Paragraph("Job Address", lbl_top)],
-    [Paragraph("17500 N Perimeter Dr, Scottsdale, AZ 85255", val_top)],
-], colWidths=[W])
-addr_table.setStyle(TableStyle([
-    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
-    ("TOPPADDING",    (0,0),(-1,0),  4),
-    ("BOTTOMPADDING", (0,0),(-1,0),  1),
-    ("TOPPADDING",    (0,1),(-1,1),  2),
-    ("BOTTOMPADDING", (0,1),(-1,1),  6),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("RIGHTPADDING",  (0,0),(-1,-1), 6),
-    ("LINEBELOW",     (0,1),(-1,1),  1, MID_GRAY),
-    ("VALIGN",        (0,0),(-1,-1), "TOP"),
-]))
-story.append(addr_table)
+from bfc_job_info import job_info_block, SAME_AS_JOB
+# customer_address: SAME_AS_JOB (residential owner at job address), a mailing address string,
+# or None to leave a blank line to fill in by hand. job_name: e.g. "JLL - CyrusOne | Job #26839-2".
+story.extend(job_info_block(
+    W,
+    customer="Camelback Moving Inc.",
+    phone="602-334-9585",
+    email="Chris@camelbackmoving.com",
+    job_address="17500 N Perimeter Dr, Scottsdale, AZ 85255",
+    contact='Chris Sherman',
+    customer_address=None,
+    job_name=None,
+))
 
 # Scope of work row
 scope_table = Table([
@@ -402,11 +360,13 @@ terms_table.setStyle(TableStyle([
 story.append(terms_table)
 story.append(Spacer(1, 10))
 
-# ── CONTRACT SIGN-OFF (deposit, completion date, both signatures) ──
+# ── CONTRACT SIGN-OFF (deposit, start date, duration, progress payments, both signatures) ──
 from bfc_contract_signoff import contract_signoff
 DEPOSIT_AMOUNT = None   # set per job, e.g. 1000.00  (None = blank line to fill in)
 EST_DURATION = None   # set per job, e.g. "3 working days"  (None = blank line)
-story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_DURATION))
+EST_START = None   # set per job, e.g. "January 5, 2027"  (None = blank line)
+PROGRESS = None   # e.g. "None - balance due upon completion"  (None = blank line)
+story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_DURATION, EST_START, PROGRESS))
 
 # ── FOOTER ────────────────────────────────────────────────────
 story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))

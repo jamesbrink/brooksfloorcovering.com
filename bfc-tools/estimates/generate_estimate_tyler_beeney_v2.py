@@ -74,43 +74,19 @@ val_top      = ParagraphStyle("VTOP",  parent=styles["Normal"], fontSize=9,
 val_top_bold = ParagraphStyle("VTOPB", parent=styles["Normal"], fontSize=9,
     fontName="Helvetica-Bold", textColor=DARK_BLUE, leading=13)
 
-cust_table = Table([
-    [Paragraph("Customer", lbl_top), Paragraph("Phone", lbl_top), Paragraph("Email", lbl_top)],
-    [Paragraph("Tyler Beeney", val_top_bold),
-     Paragraph("301-904-1009", val_top),
-     Paragraph("tybeeney@gmail.com", val_top)],
-], colWidths=[2.4*inch, 1.8*inch, 3.0*inch])
-cust_table.setStyle(TableStyle([
-    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
-    ("TOPPADDING",    (0,0),(-1,0),  5),
-    ("BOTTOMPADDING", (0,0),(-1,0),  1),
-    ("TOPPADDING",    (0,1),(-1,1),  2),
-    ("BOTTOMPADDING", (0,1),(-1,1),  6),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("RIGHTPADDING",  (0,0),(-1,-1), 6),
-    ("LINEAFTER",     (0,0),(1,-1),  0.5, MID_GRAY),
-    ("LINEBELOW",     (0,1),(-1,1),  1.5, DARK_BLUE),
-    ("VALIGN",        (0,0),(-1,-1), "TOP"),
-]))
-story.append(cust_table)
-
-# Job address row
-addr_table = Table([
-    [Paragraph("Job Address", lbl_top)],
-    [Paragraph("15041 S 39th Pl, Phoenix, AZ 85044", val_top)],
-], colWidths=[W])
-addr_table.setStyle(TableStyle([
-    ("BACKGROUND",    (0,0),(-1,-1), LIGHT_GRAY),
-    ("TOPPADDING",    (0,0),(-1,0),  4),
-    ("BOTTOMPADDING", (0,0),(-1,0),  1),
-    ("TOPPADDING",    (0,1),(-1,1),  2),
-    ("BOTTOMPADDING", (0,1),(-1,1),  6),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("RIGHTPADDING",  (0,0),(-1,-1), 6),
-    ("LINEBELOW",     (0,1),(-1,1),  1, MID_GRAY),
-    ("VALIGN",        (0,0),(-1,-1), "TOP"),
-]))
-story.append(addr_table)
+from bfc_job_info import job_info_block, SAME_AS_JOB
+# customer_address: SAME_AS_JOB (residential owner at job address), a mailing address string,
+# or None to leave a blank line to fill in by hand. job_name: e.g. "JLL - CyrusOne | Job #26839-2".
+story.extend(job_info_block(
+    W,
+    customer="Tyler Beeney",
+    phone="301-904-1009",
+    email="tybeeney@gmail.com",
+    job_address="15041 S 39th Pl, Phoenix, AZ 85044",
+    contact=None,
+    customer_address=SAME_AS_JOB,
+    job_name=None,
+))
 
 # Scope of work row
 scope_table = Table([
@@ -129,7 +105,7 @@ scope_table.setStyle(TableStyle([
     ("VALIGN",        (0,0),(-1,-1), "TOP"),
 ]))
 story.append(scope_table)
-story.append(Spacer(1, 10))
+story.append(Spacer(1, 6))
 
 # ── STYLES ────────────────────────────────────────────────────
 ch   = ParagraphStyle("CH",  parent=styles["Normal"], fontSize=8,
@@ -227,7 +203,7 @@ story.append(KeepTogether([
     line_items_table2(labor_items),
     total_row2("Total", f"${labor_total:,.2f}"),
 ]))
-story.append(Spacer(1, 12))
+story.append(Spacer(1, 6))
 
 # ══════════════════════════════════════════════════════════════
 # GRAND TOTAL
@@ -250,7 +226,7 @@ grand_table.setStyle(TableStyle([
     ("RIGHTPADDING",  (-1,0),(-1,-1), 12),
 ]))
 story.append(grand_table)
-story.append(Spacer(1, 10))
+story.append(Spacer(1, 6))
 
 # ══════════════════════════════════════════════════════════════
 # TERMS / NOTES
@@ -271,27 +247,18 @@ terms_table.setStyle(TableStyle([
     ("BOX",           (0,0),(-1,-1), 0.5, MID_GRAY),
 ]))
 story.append(terms_table)
-story.append(Spacer(1, 10))
+story.append(Spacer(1, 6))
 
-# ── CUSTOMER SIGNATURE ────────────────────────────────────────
-sig_lbl = ParagraphStyle("SL", parent=styles["Normal"], fontSize=9,
-    fontName="Helvetica-Bold", textColor=DARK_BLUE)
-sig_table = Table([[Paragraph("Customer Signature:", sig_lbl), ""]], colWidths=[2.5*inch, W - 2.5*inch])
-sig_table.setStyle(TableStyle([
-    ("BOX",           (0,0),(-1,-1), 0.75, DARK_BLUE),
-    ("BACKGROUND",    (0,0),(-1,-1), colors.white),
-    ("TOPPADDING",    (0,0),(-1,-1), 14),
-    ("BOTTOMPADDING", (0,0),(-1,-1), 14),
-    ("LEFTPADDING",   (0,0),(-1,-1), 10),
-    ("LINEAFTER",     (0,0),(0,0),   0.5, MID_GRAY),
-    ("VALIGN",        (0,0),(-1,-1), "MIDDLE"),
-]))
-story.append(sig_table)
-story.append(Spacer(1, 14))
+# ── CONTRACT SIGN-OFF (deposit, start date, duration, progress payments, both signatures) ──
+from bfc_contract_signoff import contract_signoff
+DEPOSIT_AMOUNT = None   # set per job, e.g. 1000.00  (None = blank line to fill in)
+EST_DURATION = None   # set per job, e.g. "3 working days"  (None = blank line)
+EST_START = None   # set per job, e.g. "January 5, 2027"  (None = blank line)
+PROGRESS = None   # e.g. "None - balance due upon completion"  (None = blank line)
+story.extend(contract_signoff(W, DEPOSIT_AMOUNT, EST_DURATION, EST_START, PROGRESS))
 
 # ── FOOTER ────────────────────────────────────────────────────
-story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))
-story.append(Spacer(1, 6))
+story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY, spaceBefore=0, spaceAfter=2))
 story.append(Paragraph(
     "Brooks Floor Covering  |  brooksfloorcovering.com  |  ROC #226840  |  Services@BrooksFloorCovering.com",
     ParagraphStyle("Ft", parent=styles["Normal"], fontSize=8,
