@@ -1,5 +1,22 @@
 from bfc_estimate import SAME_AS_JOB, build_estimate
 
+RR = [("Remove and replace 6 grab bars", 900),
+      ("Remove and replace 1 towel rack", 150),
+      ("Remove and replace shower trim", 50),
+      ("Remove and replace shower head", 50),
+      ("Remove and replace wand and mount", 150),
+      ("Remove and replace 1 toilet", 75),
+      ("Remove and replace 1 bench in shower", 150),
+      ("Remove and replace 1 vanity with 4\" splash", 350),
+      ("Disconnect and replumb 2 sinks", 600)]
+RR_TOTAL = float(sum(a for _, a in RR))
+ITEMIZED = False   # True prints each remove-and-replace line with its own price
+
+
+def rr_items():
+    return [dict(desc=d, amount=(a if ITEMIZED else None)) for d, a in RR]
+
+
 SF_TILE_WALL = 123      # Marvel Calacatta Apuano 12x24, shower walls to 8 ft
 JOB = dict(
     output="/mnt/user-data/outputs/BFC Estimate Tom Menik 6157 E Brilliant Sky Dr Scottsdale.pdf",
@@ -11,21 +28,10 @@ JOB = dict(
     job_address="6157 East Brilliant Sky Drive, Scottsdale, AZ",
     scope="Bathroom — Demo, Barrier-Free Shower, Bathroom Floor Tile",
     sections=[
-        dict(title="Remove and Replace", items=[
-            dict(desc="Remove and replace 6 grab bars", amount=900),
-            dict(desc="Remove and replace 1 towel rack", amount=150),
-            dict(desc="Remove and replace shower trim", amount=50),
-            dict(desc="Remove and replace shower head", amount=50),
-            dict(desc="Remove and replace wand and mount", amount=150),
-            dict(desc="Remove and replace 1 toilet", amount=75),
-            dict(desc="Remove and replace 1 bench in shower", amount=150),
-            dict(desc="Remove and replace 1 vanity with 4\" splash", amount=350),
-            dict(desc="Disconnect and replumb 2 sinks", amount=600),
-        ]),
+        dict(title="Remove and Replace", items=rr_items(), total=RR_TOTAL),
         dict(title="Demo", items=[
             dict(desc="Demo shower walls and pan", details=["Try to reuse existing drain"], amount=2200),
-            dict(desc="Demo bathroom floor, closet and water closet",
-                 qty="150 sqft", unit_price="$3.00/sqft", amount=450),
+            dict(desc="Demo bathroom floor, closet and water closet — 150 sqft", amount=450),
         ]),
         dict(title="Tile Selection", items=[
             dict(desc="Furnish Arizona Tile Marvel Calacatta Apuano Polished 12x24 — shower walls",
@@ -55,4 +61,11 @@ JOB = dict(
 )
 
 if __name__ == "__main__":
+    base = JOB["output"]
+    ITEMIZED = False                       # main copy: remove-and-replace shown as one total
+    JOB["sections"][0]["items"] = rr_items()
+    build_estimate(JOB)
+    ITEMIZED = True                        # second copy: each line with its price
+    JOB["sections"][0]["items"] = rr_items()
+    JOB["output"] = base.replace(".pdf", " Itemized.pdf")
     build_estimate(JOB)
