@@ -26,7 +26,7 @@ from bfc_contract_signoff import contract_signoff
 from bfc_job_info import SAME_AS_JOB, job_info_block  # noqa: F401  (re-exported)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGO = "/home/claude/bfc_logo_final.jpg"
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bfc_logo_final.jpg")
 TC_PATH = "/mnt/user-data/outputs/BFC_Terms_and_Conditions_Updated.pdf"
 
 DARK_BLUE = colors.HexColor("#1A3A5C")

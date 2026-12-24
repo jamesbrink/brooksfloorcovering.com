@@ -10,8 +10,9 @@ from reportlab.lib.units import inch
 from reportlab.platypus import (HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 from reportlab.platypus import Image as RLImage
 
+import os
 OUT_DIR = "/mnt/user-data/outputs"
-LOGO = "/home/claude/bfc_logo_final.jpg"
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bfc_logo_final.jpg")
 TC_PATH = f"{OUT_DIR}/BFC_Terms_and_Conditions_Updated.pdf"
 
 DARK_BLUE = colors.HexColor("#1A3A5C"); MID_BLUE = colors.HexColor("#2E6DA4")
