@@ -57,7 +57,8 @@ JOB = dict(
     terms_line=("Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days  |  "
                 "Does not include framing, leveling, or anti-fracture membrane  |  "
                 "Does not include moving shower plumbing or installing new valves or drain  |  "
-                "Not responsible for breakage of 4\" backsplash"),
+                "Not responsible for breakage of 4\" backsplash  |  "
+                "Shower glass to be removed and reinstalled by others"),
     deposit=None, start_date=None, duration=None, progress=None,   # fill in per job
 )
 
