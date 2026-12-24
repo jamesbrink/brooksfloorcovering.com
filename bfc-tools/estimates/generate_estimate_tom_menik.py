@@ -11,21 +11,22 @@ JOB = dict(
     job_address="6157 East Brilliant Sky Drive, Scottsdale, AZ",
     scope="Bathroom — Demo, Barrier-Free Shower, Bathroom Floor Tile",
     sections=[
-        dict(title="Demo", items=[dict(
-            desc="Demo shower, bathroom floor, closet and water closet; remove and replace fixtures, vanity and sinks",
-            details=["Demo shower walls and pan",
-                     "Demo bathroom floor, closet and water closet — 150 sqft",
-                     "Remove and replace: 6 grab bars, 1 towel rack, shower trim, shower head, wand and mount",
-                     "Remove and replace: 1 toilet, 1 bench in shower, 1 vanity with 4\" splash",
-                     "Disconnect and replumb 2 sinks",
-                     "Try to reuse existing drain"],
-            amount=200 + 150 + 50 + 50 + 150 + 75 + 150 + 350 + 650 + 2200 + 450)]),
-        dict(title="Shower", items=[dict(
-            desc="Build barrier-free (curbless) shower — pan, waterproofing, bench, install tile and bullnose trim",
-            details=["Tile to be installed 8 feet high on shower walls and on shower pan",
-                     "Includes shower pan and setting materials",
-                     "Includes install of bullnose trim"],
-            amount=123 * 30 + 850 + 500)]),
+        dict(title="Remove and Replace", items=[
+            dict(desc="Remove and replace 6 grab bars", amount=200),
+            dict(desc="Remove and replace 1 towel rack", amount=150),
+            dict(desc="Remove and replace shower trim", amount=50),
+            dict(desc="Remove and replace shower head", amount=50),
+            dict(desc="Remove and replace wand and mount", amount=150),
+            dict(desc="Remove and replace 1 toilet", amount=75),
+            dict(desc="Remove and replace 1 bench in shower", amount=150),
+            dict(desc="Remove and replace 1 vanity with 4\" splash", amount=350),
+            dict(desc="Disconnect and replumb 2 sinks", amount=650),
+        ]),
+        dict(title="Demo", items=[
+            dict(desc="Demo shower walls and pan", details=["Try to reuse existing drain"], amount=2200),
+            dict(desc="Demo bathroom floor, closet and water closet",
+                 qty="150 sqft", unit_price="$3.00/sqft", amount=450),
+        ]),
         dict(title="Tile Selection", items=[
             dict(desc="Furnish Arizona Tile Marvel Calacatta Apuano Polished 12x24 — shower walls",
                  qty="123 sqft", unit_price="$5.15/sqft", amount=round(123 * 5.15, 2), taxable=True),
@@ -36,6 +37,12 @@ JOB = dict(
             dict(desc="Furnish Arizona Tile Industrial Ivory 12x24 — bathroom floor",
                  qty="165 sqft", unit_price="$3.93/sqft", amount=round(165 * 3.93, 2), taxable=True),
         ]),
+        dict(title="Shower", items=[dict(
+            desc="Build barrier-free (curbless) shower — pan, waterproofing, bench, install tile and bullnose trim",
+            details=["Tile to be installed 8 feet high on shower walls and on shower pan",
+                     "Includes shower pan and setting materials",
+                     "Includes install of bullnose trim"],
+            amount=123 * 30 + 850 + 500)]),
         dict(title="Tile Install", items=[
             dict(desc="Install Arizona Tile Industrial Ivory 12x24 — bathroom floor",
                  details=["Includes thinset and grout"],
