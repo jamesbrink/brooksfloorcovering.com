@@ -38,10 +38,9 @@ JOB = dict(
                  qty="165 sqft", unit_price="$3.93/sqft", amount=round(165 * 3.93, 2), taxable=True),
         ]),
         dict(title="Shower", items=[dict(
-            desc="Build barrier-free (curbless) shower — pan, waterproofing, bench, install tile and bullnose trim",
-            details=["Tile to be installed 8 feet high on shower walls and on shower pan",
-                     "Includes shower pan and setting materials",
-                     "Includes install of bullnose trim"],
+            desc="Build barrier-free (curbless) shower — pan, waterproofing, install tile and bullnose trim",
+            details=["Tile to be installed 8 feet high on shower walls and shower pan, includes install of bullnose trim",
+                     "Includes building shower pan, deck mud, waterproofing, setting materials"],
             amount=123 * 30 + 850 + 500)]),
         dict(title="Tile Install", items=[
             dict(desc="Install Arizona Tile Industrial Ivory 12x24 — bathroom floor",
