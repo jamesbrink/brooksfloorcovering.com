@@ -62,7 +62,7 @@ JOB = dict(
     deposit_pct=0.5,                 # 50% deposit
     start_date=None,                 # not set yet
     duration="Approximately 2 weeks",
-    progress=None,
+    progress="If extra prep or work is approved, paid upon execution",
 )
 
 if __name__ == "__main__":
