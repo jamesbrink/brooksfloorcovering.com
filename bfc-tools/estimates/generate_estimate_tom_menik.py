@@ -55,6 +55,7 @@ JOB = dict(
     ],
     tax_rate=0.10,     # 10% of the tile cost only, per Josh
     terms_line=("Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days  |  "
+                "Does not include framing, leveling, or anti-fracture membrane  |  "
                 "Does not include moving shower plumbing or installing new valves or drain  |  "
                 "Not responsible for breakage of 4\" backsplash"),
     deposit=None, start_date=None, duration=None, progress=None,   # fill in per job
