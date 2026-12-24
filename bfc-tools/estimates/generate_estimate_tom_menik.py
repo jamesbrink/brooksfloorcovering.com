@@ -12,7 +12,7 @@ JOB = dict(
     scope="Bathroom — Demo, Barrier-Free Shower, Bathroom Floor Tile",
     sections=[
         dict(title="Remove and Replace", items=[
-            dict(desc="Remove and replace 6 grab bars", amount=200),
+            dict(desc="Remove and replace 6 grab bars", amount=900),
             dict(desc="Remove and replace 1 towel rack", amount=150),
             dict(desc="Remove and replace shower trim", amount=50),
             dict(desc="Remove and replace shower head", amount=50),
@@ -20,7 +20,7 @@ JOB = dict(
             dict(desc="Remove and replace 1 toilet", amount=75),
             dict(desc="Remove and replace 1 bench in shower", amount=150),
             dict(desc="Remove and replace 1 vanity with 4\" splash", amount=350),
-            dict(desc="Disconnect and replumb 2 sinks", amount=650),
+            dict(desc="Disconnect and replumb 2 sinks", amount=600),
         ]),
         dict(title="Demo", items=[
             dict(desc="Demo shower walls and pan", details=["Try to reuse existing drain"], amount=2200),
