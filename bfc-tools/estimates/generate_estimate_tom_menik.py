@@ -25,7 +25,7 @@ JOB = dict(
     phone="818-424-8524",
     email="tfmenik@gmail.com",
     customer_address=SAME_AS_JOB,
-    job_address="6157 East Brilliant Sky Drive, Scottsdale, AZ",
+    job_address="6157 East Brilliant Sky Drive, Scottsdale, AZ 85266",
     scope="Bathroom — Demo, Barrier-Free Shower, Bathroom Floor Tile",
     sections=[
         dict(title="Remove and Replace", items=rr_items(), total=RR_TOTAL),
@@ -59,7 +59,10 @@ JOB = dict(
                 "Does not include moving shower plumbing or installing new valves or drain  |  "
                 "Not responsible for breakage of 4\" backsplash  |  "
                 "Shower glass to be removed and reinstalled by others"),
-    deposit=None, start_date=None, duration=None, progress=None,   # fill in per job
+    deposit_pct=0.5,                 # 50% deposit
+    start_date=None,                 # not set yet
+    duration="Approximately 2 weeks",
+    progress=None,
 )
 
 if __name__ == "__main__":

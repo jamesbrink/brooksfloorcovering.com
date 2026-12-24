@@ -265,7 +265,10 @@ def build_estimate(job):
     story.append(Spacer(1, 8))
 
     # ── contract sign-off (A.R.S. 32-1158(A)) ────────────────
-    story += contract_signoff(W, job.get("deposit"), job.get("duration"),
+    deposit = job.get("deposit")
+    if deposit is None and job.get("deposit_pct"):          # e.g. 0.5 -> 50% of the total
+        deposit = round(grand_total * job["deposit_pct"], 2)
+    story += contract_signoff(W, deposit, job.get("duration"),
                               job.get("start_date"), job.get("progress"))
 
     story.append(HRFlowable(width="100%", thickness=1, color=MID_GRAY))
