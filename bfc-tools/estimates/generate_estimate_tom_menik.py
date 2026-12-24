@@ -30,7 +30,7 @@ JOB = dict(
         dict(title="Tile Selection", items=[
             dict(desc="Furnish Arizona Tile Marvel Calacatta Apuano Polished 12x24 — shower walls",
                  qty="123 sqft", unit_price="$5.15/sqft", amount=round(123 * 5.15, 2), taxable=True),
-            dict(desc="Furnish Arizona Tile 3x12 matching bullnose — shower trim",
+            dict(desc="Furnish Arizona Tile Marvel Calacatta Apuano Polished 3x12 matching bullnose — shower trim",
                  qty="70 pcs", unit_price="$4.30/ea", amount=round(70 * 4.30, 2), taxable=True),
             dict(desc="Furnish Arizona Tile Industrial Ivory 2x2 mosaic — shower floor/pan",
                  qty="28 pcs", unit_price="$10.37/ea", amount=round(28 * 10.37, 2), taxable=True),
