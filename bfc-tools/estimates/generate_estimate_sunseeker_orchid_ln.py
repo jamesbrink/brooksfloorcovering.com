@@ -6,6 +6,7 @@ JOB = dict(
     date="December 28, 2026",
     customer="SunSeeker Rentals &amp; Property Management",
     phone="623-248-1929",
+    email="ariel.sunseeker@gmail.com",
     contact="Ariel Jaron",
     customer_address="560 N. Bullard Ave. Ste. 51, Goodyear, AZ 85338",
     job_address="921 E Orchid Ln, Chandler, AZ 85225",
@@ -16,7 +17,7 @@ JOB = dict(
             items=[
                 dict(desc="Furnish and install Mohawk Pet Premier Claws I - color: Sandy Beach with 6# 7/16 pad",
                      details=["Living room, master bedroom, master closet, bedroom 1, bedroom 2, bedroom 3",
-                              "Includes demo and haul away of existing carpet",
+                              "Includes demo and haul away of existing carpet and pad",
                               "120.66 yds @ $34.00/yd"],
                      qty="120.66", unit_price="$34.00/yd", amount=round(120.66 * 34.00, 2)),
             ],
