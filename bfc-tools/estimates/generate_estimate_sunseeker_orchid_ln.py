@@ -18,7 +18,8 @@ def make_color_page(path):
     c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 16)
     c.drawString(0.65 * inch, h - 0.5 * inch, "Carpet Color Selection - Mohawk Pet Premier Claws I")
     c.setFont("Helvetica", 9)
-    c.drawString(0.65 * inch, h - 0.72 * inch, "921 E Orchid Ln, Chandler, AZ 85225  |  Colors shown are approximate - physical sample available")
+    c.drawString(0.65 * inch, h - 0.68 * inch, "921 E Orchid Ln, Chandler, AZ 85225  |  Colors shown are approximate - physical sample available")
+    c.drawString(0.65 * inch, h - 0.82 * inch, "Estimate is priced for the Claws I grade. Every color shown is available in Claws I.")
     from PIL import Image as _I
     _w, _h = _I.open(os.path.join(HERE, 'carpet_colors_mohawk_pet_premier_claws.jpg')).size
     ih = 9.0 * inch; iw = ih * _w / _h
