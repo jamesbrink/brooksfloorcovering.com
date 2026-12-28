@@ -58,7 +58,7 @@ JOB = dict(
         ),
     ],
     tax_rate=0.078,        # Chandler combined rate 7.8% (5.6 state + 0.7 county + 1.5 city), on marked-up carpet only
-    terms_line="Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days  |  Does not include unforeseen conditions",
+    terms_line="Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days  |  Does not include unforeseen conditions, for example re-tack stripping, patching, ramping/floating",
     deposit_pct=0.5, start_date=None, duration="1-2 days", progress=None,
     append_tc=True,
     extra_pdfs=[COLOR_PAGE],      # color chart page, goes before the T&C
