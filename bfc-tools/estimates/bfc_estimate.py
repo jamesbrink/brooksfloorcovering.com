@@ -132,7 +132,7 @@ def _section(S, sec, tax_rate):
         if amt is not None:
             total += amt
             if i.get("taxable"):
-                taxable += amt
+                taxable += i.get("taxable_amount", amt)   # taxable_amount = material portion of a combined line
         amt_p = Paragraph(money(amt) if amt is not None else i.get("amount_text", ""), S["amt"])
         if four:
             rows.append([paras, Paragraph(esc(i.get("qty", "")), S["qty"]),
