@@ -15,7 +15,7 @@ JOB = dict(
         dict(
             title="Carpet",
             items=[
-                dict(desc="Furnish and install Mohawk Pet Premier Claws I - color: Sandy Beach with 6# 7/16 pad",
+                dict(desc="Furnish and install Mohawk Pet Premier Claws I - color: TBD (to be determined) with 6# 7/16 pad",
                      details=["Living room, master bedroom, master closet, bedroom 1, bedroom 2, bedroom 3",
                               "Includes demo and haul away of existing carpet and pad",
                               "120.66 yds @ $34.00/yd"],
