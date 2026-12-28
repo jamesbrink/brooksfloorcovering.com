@@ -19,11 +19,11 @@ JOB = dict(
                      details=["Living room, master bedroom, master closet, bedroom 1, bedroom 2, bedroom 3",
                               "Includes demo and haul away of existing carpet and pad",
                               "120.66 yds @ $34.00/yd"],
-                     qty="120.66", unit_price="$34.00/yd", amount=round(120.66 * 34.00, 2)),
+                     qty="120.66", unit_price="$34.00/yd", amount=round(120.66 * 34.00, 2), taxable=True),
             ],
         ),
     ],
-    tax_rate=None,
+    tax_rate=0.023458,     # same effective rate as Mary Feininger: applied to the whole pre-tax total
     terms_line="Terms: Balance due upon completion  |  Pricing valid for 30 days  |  Does not include unforeseen conditions",
     deposit=None, start_date=None, duration=None, progress=None,
     append_tc=True,
