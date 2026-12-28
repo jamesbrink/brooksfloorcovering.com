@@ -49,7 +49,8 @@ JOB = dict(
             title="Carpet",
             items=[
                 dict(desc="Furnish and install Mohawk Pet Premier Claws I - color: TBD (to be determined) with 6# 7/16 pad",
-                     details=["Living room, master bedroom, master closet, bedroom 1, bedroom 2, bedroom 3",
+                     details=["Mohawk EverStrand PET fiber, 43 oz face weight",
+                              "Living room, master bedroom, master closet, bedroom 1, bedroom 2, bedroom 3",
                               "Includes demo and haul away of existing carpet and pad",
                               "120.66 yds @ $34.00/yd"],
                      qty="120.66", unit_price="$34.00/yd", amount=round(120.66 * 34.00, 2),
