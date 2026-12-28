@@ -1,5 +1,35 @@
 """Estimate - SunSeeker Rentals & Property Management - 921 E Orchid Ln, Chandler (carpet)."""
+import os
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.units import inch
+from reportlab.lib import colors
+from reportlab.pdfgen import canvas
 from bfc_estimate import build_estimate
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+COLOR_PAGE = "/tmp/sunseeker_color_page.pdf"
+
+
+def make_color_page(path):
+    """One page: carpet color chart with a line for the customer's selection."""
+    c = canvas.Canvas(path, pagesize=letter)
+    w, h = letter
+    c.setFillColor(colors.HexColor("#1A3A5C")); c.rect(0, h - 0.9 * inch, w, 0.9 * inch, fill=1, stroke=0)
+    c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 16)
+    c.drawString(0.65 * inch, h - 0.5 * inch, "Carpet Color Selection - Mohawk Pet Premier Claws I")
+    c.setFont("Helvetica", 9)
+    c.drawString(0.65 * inch, h - 0.72 * inch, "921 E Orchid Ln, Chandler, AZ 85225  |  Colors shown are approximate - physical sample available")
+    ih = 9.0 * inch; iw = ih * 1572 / 2408
+    c.drawImage(os.path.join(HERE, "carpet_colors_mohawk_pet_premier_claws.jpg"), (w - iw) / 2, h - 0.9 * inch - 0.1 * inch - ih, iw, ih)
+    c.setFillColor(colors.HexColor("#1C1C1C")); c.setFont("Helvetica-Bold", 10)
+    c.drawString(0.65 * inch, 0.55 * inch, "Color selected:")
+    c.line(1.85 * inch, 0.53 * inch, 5.2 * inch, 0.53 * inch)
+    c.drawString(5.4 * inch, 0.55 * inch, "Date:")
+    c.line(5.85 * inch, 0.53 * inch, w - 0.65 * inch, 0.53 * inch)
+    c.save()
+
+
+make_color_page(COLOR_PAGE)
 
 JOB = dict(
     output="/mnt/user-data/outputs/BFC Estimate SunSeeker Rentals 921 E Orchid Ln Chandler.pdf",
@@ -28,6 +58,7 @@ JOB = dict(
     terms_line="Terms: Deposit Required  |  Balance due upon completion  |  Pricing valid for 30 days  |  Does not include unforeseen conditions",
     deposit_pct=0.5, start_date=None, duration="1-2 days", progress=None,
     append_tc=True,
+    extra_pdfs=[COLOR_PAGE],      # color chart page, goes before the T&C
 )
 
 if __name__ == "__main__":
