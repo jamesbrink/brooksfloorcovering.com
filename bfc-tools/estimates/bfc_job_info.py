@@ -7,10 +7,10 @@ Usage in an estimate script:
     from bfc_job_info import job_info_block, SAME_AS_JOB
     story.extend(job_info_block(
         W,
-        customer="Mary Feininger",
-        phone="616-690-2910",
-        email="mjfeininger@yahoo.com",
-        job_address="20285 E. Maya Rd, Queen Creek, AZ 85142",
+        customer="Jane Sample",
+        phone="000-000-0000",
+        email="jane@example.com",
+        job_address="123 Example St, Phoenix, AZ 85000",
         contact=None,                    # contact person, if different from customer
         customer_address=SAME_AS_JOB,    # residential: owner lives at job address
         #   commercial/contractor: pass the contractor's mailing address if known
